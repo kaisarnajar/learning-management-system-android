@@ -16,10 +16,16 @@ import kotlinx.coroutines.runBlocking
  * A copy of the website. The release build only ever talks to production. The debug build (the developer's own,
  * never shared) starts on staging and can switch between the two in Account → Server.
  */
-enum class AppEnvironment(val key: String, val label: String, val baseUrl: String) {
-    PRODUCTION("production", "Production", "https://darsequranacademy.com"),
+enum class AppEnvironment(
+    val key: String,
+    val label: String,
+    val baseUrl: String,
+    /** The server's Google OAuth web client id: Google ID tokens must be issued to it. Empty: no Google sign-in. */
+    val googleClientId: String,
+) {
+    PRODUCTION("production", "Production", "https://darsequranacademy.com", BuildConfig.GOOGLE_WEB_CLIENT_ID),
     // Empty in the release build, which has no way to reach it anyway (see [available]).
-    STAGING("staging", "Staging", BuildConfig.STAGING_BASE_URL);
+    STAGING("staging", "Staging", BuildConfig.STAGING_BASE_URL, BuildConfig.STAGING_GOOGLE_WEB_CLIENT_ID);
 
     val host: String get() = baseUrl.substringAfter("://").trimEnd('/')
 

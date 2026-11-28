@@ -14,13 +14,18 @@ val localProperties = Properties().apply {
     if (file.exists()) file.inputStream().use { load(it) }
 }
 
-/** Google OAuth *web* client id (the server's AUTH_GOOGLE_ID). Empty hides the Google button. */
-val googleWebClientId: String = localProperties.getProperty("GOOGLE_WEB_CLIENT_ID")
-    ?: System.getenv("GOOGLE_WEB_CLIENT_ID")
-    ?: ""
-
 /** A build setting from local.properties, or else from the environment (CI). */
 fun setting(name: String): String? = localProperties.getProperty(name) ?: System.getenv(name)
+
+/**
+ * Google sign-in: the OAuth *web* client id of each server (its AUTH_GOOGLE_ID). The server only accepts Google ID
+ * tokens issued to its own id, and production and staging are separate Google Cloud projects, so the app asks Google
+ * for a token for the server it is on. Not secret: the website sends them to every visitor. Empty hides the button.
+ */
+val googleWebClientId: String = setting("GOOGLE_WEB_CLIENT_ID")
+    ?: "156904977397-nc04f3tl3nm1stmkfdb7gseped2g402g.apps.googleusercontent.com"
+val stagingGoogleWebClientId: String = setting("STAGING_GOOGLE_WEB_CLIENT_ID")
+    ?: "50753218757-d3h0bm0bp49am63jgdkkk89im835rjgg.apps.googleusercontent.com"
 
 /** The upload key that signs release builds. Never committed: see README "Release builds". */
 val releaseSigning = listOf("RELEASE_STORE_FILE", "RELEASE_STORE_PASSWORD", "RELEASE_KEY_ALIAS", "RELEASE_KEY_PASSWORD")
@@ -75,6 +80,7 @@ android {
         debug {
             applicationIdSuffix = ".debug"
             buildConfigField("String", "STAGING_BASE_URL", "\"$stagingBaseUrl\"")
+            buildConfigField("String", "STAGING_GOOGLE_WEB_CLIENT_ID", "\"$stagingGoogleWebClientId\"")
             resValue("string", "app_name", "DQA (Debug)")
             firebaseAppDistribution { distributionSettings(firebaseDebugAppId) }
         }
@@ -83,6 +89,7 @@ android {
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             buildConfigField("String", "STAGING_BASE_URL", "\"\"")
+            buildConfigField("String", "STAGING_GOOGLE_WEB_CLIENT_ID", "\"\"")
             resValue("string", "app_name", "DQA")
             // Only the upload key signs it: checkReleaseSigning stops it without one.
             signingConfig = if (hasReleaseSigning) signingConfigs.getByName("release") else null

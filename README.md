@@ -61,8 +61,9 @@ You need Android Studio (or its bundled JDK) and the Android SDK.
 Optional settings go in `local.properties` (not committed):
 
 ```properties
-# The Web client ID from Google Cloud (OAuth). Without it the "Continue with Google" button is hidden.
+# Google sign-in: each server's OAuth web client ID (its AUTH_GOOGLE_ID). Both default to the live values.
 GOOGLE_WEB_CLIENT_ID=1234567890-abc.apps.googleusercontent.com
+STAGING_GOOGLE_WEB_CLIENT_ID=1234567890-def.apps.googleusercontent.com
 # The staging website the debug build talks to (default: the current Vercel staging deployment).
 STAGING_BASE_URL=https://staging.example.com
 ```

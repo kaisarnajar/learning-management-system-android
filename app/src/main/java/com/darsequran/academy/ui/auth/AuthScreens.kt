@@ -75,9 +75,9 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.darsequran.academy.BuildConfig
 import com.darsequran.academy.R
 import com.darsequran.academy.data.ApiResult
+import com.darsequran.academy.data.CurrentEnvironment
 import com.darsequran.academy.data.remote.Profile
 import com.darsequran.academy.data.repo.AuthRepository
 import com.darsequran.academy.ui.common.Banner
@@ -166,7 +166,7 @@ class AuthViewModel(private val auth: AuthRepository) : ViewModel() {
 suspend fun requestGoogleIdToken(context: Context): Result<String> = try {
     val option = GetGoogleIdOption.Builder()
         .setFilterByAuthorizedAccounts(false)
-        .setServerClientId(BuildConfig.GOOGLE_WEB_CLIENT_ID)
+        .setServerClientId(CurrentEnvironment.value.googleClientId)
         .build()
     val result = CredentialManager.create(context).getCredential(context, GetCredentialRequest(listOf(option)))
     val credential = result.credential
@@ -179,7 +179,7 @@ suspend fun requestGoogleIdToken(context: Context): Result<String> = try {
     Result.failure(e)
 }
 
-val googleSignInAvailable: Boolean get() = BuildConfig.GOOGLE_WEB_CLIENT_ID.isNotBlank()
+val googleSignInAvailable: Boolean get() = CurrentEnvironment.value.googleClientId.isNotBlank()
 
 // ================================================================ sign in
 
