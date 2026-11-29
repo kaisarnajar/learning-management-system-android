@@ -238,7 +238,7 @@ private fun GoogleButton(vm: AuthViewModel, canStart: () -> Boolean = { true }) 
                 },
             )
         }
-    })
+    }, leading = painterResource(R.drawable.ic_google))
 }
 
 // =============================================================== register
