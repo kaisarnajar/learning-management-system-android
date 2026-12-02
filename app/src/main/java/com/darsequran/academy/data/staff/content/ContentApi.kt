@@ -58,54 +58,6 @@ data class AnnouncementDetail(
 @Serializable
 data class SiteAnnouncementAdminResponse(val announcement: AnnouncementDetail, val featuredCount: Int = 0, val featuredMax: Int = 4, val maxImages: Int = 5)
 
-// --------------------------------------------------------------------- blogs
-
-@Serializable
-data class BlogRow(
-    val id: String,
-    val title: String = "",
-    val excerpt: String? = null,
-    val approvalStatus: String = "",
-    val published: Boolean = false,
-    val statusLabel: String = "",
-    val featuredOnHomepage: Boolean = false,
-    val imageCount: Int = 0,
-    val thumbnail: String? = null,
-    val authorName: String? = null,
-    val authorEmail: String? = null,
-    val createdAt: String? = null,
-    val updatedAt: String? = null,
-    val publicPath: String? = null,
-    val canEdit: Boolean = false,
-    val canDelete: Boolean = false,
-)
-
-@Serializable
-data class BlogDetail(
-    val id: String,
-    val title: String = "",
-    val excerpt: String? = null,
-    val body: String = "",
-    val approvalStatus: String = "",
-    val published: Boolean = false,
-    val statusLabel: String = "",
-    val featuredOnHomepage: Boolean = false,
-    val images: List<ContentImage> = emptyList(),
-    val authorName: String? = null,
-    val authorEmail: String? = null,
-    val createdAt: String? = null,
-    val updatedAt: String? = null,
-    val publicPath: String? = null,
-    /** Admin: a teacher's submission, whose text and images cannot be changed. */
-    val contentReadOnly: Boolean = false,
-    /** Teacher: false once the post is approved. */
-    val canEdit: Boolean = true,
-    val canDelete: Boolean = true,
-)
-
-@Serializable
-data class BlogResponse(val post: BlogDetail, val featuredCount: Int = 0, val featuredMax: Int = 4, val maxImages: Int = 10)
-
 // --------------------------------------------------------------------- fatwa
 
 @Serializable
@@ -220,20 +172,6 @@ interface ContentApi {
     @DELETE("admin/announcements/{id}") suspend fun deleteAnnouncement(@Path("id") id: String): ActionResponse
     @POST("admin/announcements/{id}/homepage") suspend fun toggleAnnouncementHomepage(@Path("id") id: String): ActionResponse
 
-    // Blogs (admin)
-    @GET("admin/blogs") suspend fun blogs(@Query("page") page: Int, @Query("q") q: String?): Paged<BlogRow>
-    @GET("admin/blogs?pageSize=1") suspend fun blogLimits(): ContentLimits
-    @GET("admin/blogs/{id}") suspend fun blog(@Path("id") id: String): BlogResponse
-    @Multipart @POST("admin/blogs") suspend fun createBlog(@Part parts: List<MultipartBody.Part>): ActionResponse
-    @Multipart @PATCH("admin/blogs/{id}") suspend fun updateBlog(@Path("id") id: String, @Part parts: List<MultipartBody.Part>): ActionResponse
-    @DELETE("admin/blogs/{id}") suspend fun deleteBlog(@Path("id") id: String): ActionResponse
-
-    // Blog approvals
-    @GET("admin/blog-approvals") suspend fun blogApprovals(@Query("page") page: Int, @Query("q") q: String?): Paged<BlogRow>
-    @GET("admin/blog-approvals/{id}") suspend fun blogApproval(@Path("id") id: String): BlogResponse
-    @POST("admin/blog-approvals/{id}/approve") suspend fun approveBlog(@Path("id") id: String): ActionResponse
-    @POST("admin/blog-approvals/{id}/reject") suspend fun rejectBlog(@Path("id") id: String): ActionResponse
-
     // Fatwa (admin)
     @GET("admin/fatwa") suspend fun fatwas(@Query("page") page: Int, @Query("q") q: String?, @Query("filter") filter: String?): Paged<FatwaRow>
     @GET("admin/fatwa/{id}") suspend fun fatwa(@Path("id") id: String): FatwaResponse
@@ -257,14 +195,12 @@ interface ContentApi {
     @DELETE("admin/daily-inspiration/{id}") suspend fun deleteInspiration(@Path("id") id: String): ActionResponse
 
     // Teacher portal
-    @GET("teacher/blogs") suspend fun teacherBlogs(@Query("page") page: Int): Paged<BlogRow>
-    @GET("teacher/blogs?pageSize=1") suspend fun teacherBlogLimits(): ContentLimits
-    @GET("teacher/blogs/{id}") suspend fun teacherBlog(@Path("id") id: String): BlogResponse
-    @Multipart @POST("teacher/blogs") suspend fun createTeacherBlog(@Part parts: List<MultipartBody.Part>): ActionResponse
-    @Multipart @PATCH("teacher/blogs/{id}") suspend fun updateTeacherBlog(@Path("id") id: String, @Part parts: List<MultipartBody.Part>): ActionResponse
-    @DELETE("teacher/blogs/{id}") suspend fun deleteTeacherBlog(@Path("id") id: String): ActionResponse
-
-    @GET("teacher/fatwa") suspend fun teacherFatwas(@Query("page") page: Int, @Query("q") q: String?, @Query("filter") filter: String?): Paged<FatwaRow>
+    @GET("teacher/fatwa")
+    suspend fun teacherFatwas(
+        @Query("page") page: Int,
+        @Query("q") q: String?,
+        @Query("filter") filter: String?,
+    ): Paged<FatwaRow>
     @GET("teacher/fatwa/{id}") suspend fun teacherFatwa(@Path("id") id: String): FatwaResponse
     @Multipart @POST("teacher/fatwa/{id}/answer") suspend fun answerTeacherFatwa(@Path("id") id: String, @Part parts: List<MultipartBody.Part>): ActionResponse
 }

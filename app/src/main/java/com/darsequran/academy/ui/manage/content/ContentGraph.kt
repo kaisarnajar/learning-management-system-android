@@ -4,7 +4,6 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
-import com.darsequran.academy.ui.teach.TeacherBlogsRoute
 import com.darsequran.academy.ui.teach.TeacherFatwaRoute
 import kotlinx.serialization.Serializable
 
@@ -13,12 +12,6 @@ import kotlinx.serialization.Serializable
 @Serializable data object AnnouncementsAdminRoute
 /** [id] null: a new announcement. */
 @Serializable data class SiteAnnouncementFormRoute(val id: String? = null)
-
-@Serializable data object BlogsAdminRoute
-@Serializable data class BlogFormRoute(val id: String? = null)
-@Serializable data object BlogApprovalsRoute
-@Serializable data class BlogApprovalRoute(val id: String)
-@Serializable data class TeacherBlogFormRoute(val id: String? = null)
 
 @Serializable data object FatwaAdminRoute
 @Serializable data class FatwaAdminDetailRoute(val id: String)
@@ -42,17 +35,6 @@ fun NavGraphBuilder.contentGraph(nav: NavHostController) {
         AnnouncementsListScreen(back, onOpen = { nav.navigate(SiteAnnouncementFormRoute(it)) }, onNew = { nav.navigate(SiteAnnouncementFormRoute()) })
     }
     composable<SiteAnnouncementFormRoute> { SiteAnnouncementFormScreen(it.toRoute<SiteAnnouncementFormRoute>().id, back) }
-
-    // Blogs and approvals (admin)
-    composable<BlogsAdminRoute> { BlogsListScreen(back, onOpen = { nav.navigate(BlogFormRoute(it)) }, onNew = { nav.navigate(BlogFormRoute()) }) }
-    composable<BlogFormRoute> { BlogEditorScreen(BlogEditorMode.Admin, it.toRoute<BlogFormRoute>().id, back) }
-    composable<BlogApprovalsRoute> {
-        BlogApprovalsListScreen(back, onOpen = { nav.navigate(BlogApprovalRoute(it)) }, onEdit = { nav.navigate(BlogFormRoute(it)) })
-    }
-    composable<BlogApprovalRoute> {
-        val id = it.toRoute<BlogApprovalRoute>().id
-        BlogApprovalDetailScreen(id, back, onEdit = { nav.navigate(BlogFormRoute(id)) })
-    }
 
     // Fatwa (admin)
     composable<FatwaAdminRoute> { FatwaListScreen(FatwaAudience.Admin, back) { nav.navigate(FatwaAdminDetailRoute(it)) } }
@@ -88,11 +70,7 @@ fun NavGraphBuilder.contentGraph(nav: NavHostController) {
     }
     composable<InspirationFormRoute> { InspirationFormScreen(it.toRoute<InspirationFormRoute>().id, back) }
 
-    // Teacher portal: the teacher's fatwa answers and blog posts, with the admin screens' editors
+    // Teacher portal: the teacher's fatwa answers, with the admin screen's editor
     composable<TeacherFatwaRoute> { FatwaListScreen(FatwaAudience.Teacher, back) { nav.navigate(TeacherFatwaDetailRoute(it)) } }
     composable<TeacherFatwaDetailRoute> { FatwaAnswerScreen(FatwaAudience.Teacher, it.toRoute<TeacherFatwaDetailRoute>().id, back) }
-    composable<TeacherBlogsRoute> {
-        TeacherBlogsListScreen(back, onEdit = { nav.navigate(TeacherBlogFormRoute(it)) }, onNew = { nav.navigate(TeacherBlogFormRoute()) })
-    }
-    composable<TeacherBlogFormRoute> { BlogEditorScreen(BlogEditorMode.Teacher, it.toRoute<TeacherBlogFormRoute>().id, back) }
 }

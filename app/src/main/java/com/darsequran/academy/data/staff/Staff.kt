@@ -66,7 +66,7 @@ data class UploadLimit(val maxBytes: Long, val mimeTypes: Set<String> = emptySet
         private const val MB = 1024L * 1024
         private val IMAGES = setOf("image/jpeg", "image/png", "image/webp", "image/gif")
 
-        /** Blog and announcement images. */
+        /** Announcement images. */
         val Image = UploadLimit(5 * MB, IMAGES, "JPEG, PNG, WebP or GIF")
         /** Book and library covers. */
         val Cover = UploadLimit(2 * MB, IMAGES, "JPEG, PNG, WebP or GIF")

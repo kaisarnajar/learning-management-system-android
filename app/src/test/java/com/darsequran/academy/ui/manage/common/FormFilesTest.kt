@@ -24,7 +24,7 @@ class FormFilesTest {
     fun picksAndRemovalMarksSurviveRecreation() {
         val restore = StateRestorationTester(compose)
         restore.setContent {
-            val files = rememberFormFiles("blog-files-admin-new")
+            val files = rememberFormFiles("announcement-files-new")
             var picked by files::picked
             var removed by files::removed
             Button(onClick = { picked = picked + PickedFile("cover.jpg", "image/jpeg", byteArrayOf(1, 2)); removed = removed + "img-1" }) {

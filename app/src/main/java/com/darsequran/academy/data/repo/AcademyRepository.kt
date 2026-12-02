@@ -12,7 +12,6 @@ import com.darsequran.academy.data.remote.CartLine
 import com.darsequran.academy.data.remote.CartReplace
 import com.darsequran.academy.data.remote.ContactRequest
 import com.darsequran.academy.data.remote.Course
-import com.darsequran.academy.data.remote.ContentRequest
 import com.darsequran.academy.data.remote.EnrollRequest
 import com.darsequran.academy.data.remote.HomeResponse
 import com.darsequran.academy.data.remote.MarkReadRequest
@@ -67,10 +66,6 @@ class AcademyRepository(private val api: AcademyApi, private val savedHome: ((Ap
     suspend fun teacher(id: String) = apiCall { api.teacher(id) }
     suspend fun blog(page: Int, search: String?) = apiCall { api.blog(page, search?.ifBlank { null }) }
     suspend fun blogPost(id: String) = apiCall { api.blogPost(id).post }
-    suspend fun blogComments(id: String, skip: Int) = apiCall { api.blogComments(id, skip).data }
-    suspend fun addComment(id: String, content: String) = apiCall { api.addComment(id, ContentRequest(content)).comment }
-    suspend fun deleteComment(id: String) = apiCall { api.deleteComment(id) }
-    suspend fun toggleLike(id: String) = apiCall { api.toggleLike(id) }
     suspend fun fatwas(page: Int, search: String?, category: String?) = apiCall { api.fatwas(page, search?.ifBlank { null }, category) }
     suspend fun fatwa(id: String) = apiCall { api.fatwa(id).fatwa }
     suspend fun askFatwa(body: AskFatwaRequest) = apiCall { api.askFatwa(body) }

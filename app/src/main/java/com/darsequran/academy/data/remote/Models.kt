@@ -234,22 +234,7 @@ data class BlogPost(
     val createdAt: String = "",
     val images: List<ImageRef> = emptyList(),
     val createdBy: Author? = null,
-    val likeCount: Int = 0,
-    val commentCount: Int = 0,
-    val likedByMe: Boolean = false,
-    val comments: List<Comment> = emptyList(),
 )
-
-@Serializable
-data class Comment(
-    val id: String,
-    val content: String,
-    val createdAt: String = "",
-    val user: CommentUser? = null,
-)
-
-@Serializable
-data class CommentUser(val id: String? = null, val name: String? = null, val image: String? = null)
 
 @Serializable
 data class Fatwa(
@@ -336,18 +321,6 @@ data class TeacherDetailResponse(val teacher: Teacher, val courses: List<Course>
 
 @Serializable
 data class BlogPostResponse(val post: BlogPost)
-
-@Serializable
-data class CommentsPage(val data: List<Comment> = emptyList())
-
-@Serializable
-data class CommentResponse(val comment: Comment)
-
-@Serializable
-data class ContentRequest(val content: String)
-
-@Serializable
-data class LikeResponse(val liked: Boolean, val likeCount: Int)
 
 @Serializable
 data class FatwaResponse(val fatwa: Fatwa)

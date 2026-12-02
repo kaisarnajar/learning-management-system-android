@@ -3,9 +3,9 @@ package com.darsequran.academy.ui.manage.content
 import com.darsequran.academy.ui.common.Tone
 
 /*
- * Content management: site announcements, blogs and blog approvals, fatwa Q&A, the digital library and the
- * verse & hadith of the day (/api/v1/admin/...), and the teacher's own blog posts and fatwa answers
- * (/api/v1/teacher/...). Writes run the website's server actions, so their bodies are the website forms' fields.
+ * Content management: site announcements, fatwa Q&A, the digital library and the verse & hadith of the day
+ * (/api/v1/admin/...), and the teacher's own fatwa answers (/api/v1/teacher/...). Writes run the website's
+ * server actions, so their bodies are the website forms' fields.
  */
 
 // ------------------------------------------------------------------ shared

@@ -10,7 +10,6 @@
     <ID>CyclomaticComplexMethod:AccountScreens.kt:@Composable private fun ProfileForm(p: Profile, state: EditState, vm: EditProfileViewModel)</ID>
     <ID>CyclomaticComplexMethod:Announcements.kt:@Composable fun SiteAnnouncementFormScreen(id: String?, onBack: () -&gt; Unit)</ID>
     <ID>CyclomaticComplexMethod:AppRoot.kt:@Composable private fun AppContent(nav: NavHostController, shell: Shell)</ID>
-    <ID>CyclomaticComplexMethod:Blogs.kt:@Composable fun BlogEditorScreen(mode: BlogEditorMode, id: String?, onBack: () -&gt; Unit)</ID>
     <ID>CyclomaticComplexMethod:BooksAdmin.kt:@Composable fun BookFormScreen(id: String?, onBack: () -&gt; Unit)</ID>
     <ID>CyclomaticComplexMethod:Certificates.kt:@Composable fun GenerateCertificateScreen(onBack: () -&gt; Unit, onGenerated: (String) -&gt; Unit)</ID>
     <ID>CyclomaticComplexMethod:CourseAnnouncements.kt:@Composable fun AnnouncementFormScreen( portal: Portal, courseId: String, enrollmentId: String?, announcementId: String?, studentName: String?, onBack: () -&gt; Unit, )</ID>
@@ -42,7 +41,6 @@
     <ID>LongMethod:Announcements.kt:@Composable fun AnnouncementsListScreen(onBack: () -&gt; Unit, onOpen: (String) -&gt; Unit, onNew: () -&gt; Unit)</ID>
     <ID>LongMethod:Announcements.kt:@Composable fun SiteAnnouncementFormScreen(id: String?, onBack: () -&gt; Unit)</ID>
     <ID>LongMethod:AppRoot.kt:@Composable private fun AppContent(nav: NavHostController, shell: Shell)</ID>
-    <ID>LongMethod:Blogs.kt:@Composable fun BlogEditorScreen(mode: BlogEditorMode, id: String?, onBack: () -&gt; Unit)</ID>
     <ID>LongMethod:BookOrdersAdmin.kt:@Composable fun BookOrderDetailScreen(id: String, onBack: () -&gt; Unit)</ID>
     <ID>LongMethod:BooksAdmin.kt:@Composable fun BookDetailScreen(id: String, onBack: () -&gt; Unit, onEdit: () -&gt; Unit)</ID>
     <ID>LongMethod:BooksAdmin.kt:@Composable fun BookFormScreen(id: String?, onBack: () -&gt; Unit)</ID>
@@ -54,7 +52,6 @@
     <ID>LongMethod:CoursesGraph.kt:fun NavGraphBuilder.coursesGraph(nav: NavHostController)</ID>
     <ID>LongMethod:CoursesScreens.kt:@Composable fun CourseDetailScreen( courseId: String, onBack: () -&gt; Unit, onSignIn: () -&gt; Unit, onPay: (type: String, title: String) -&gt; Unit, onOpenLearn: (String) -&gt; Unit, onOpenTeacher: (String) -&gt; Unit, onCompleteProfile: () -&gt; Unit, vm: CourseDetailViewModel = viewModel(key = courseId, factory = vmFactory { CourseDetailViewModel(it.repo, it.auth, courseId) }), )</ID>
     <ID>LongMethod:Enrollments.kt:@Composable fun EnrollmentsScreen(onBack: () -&gt; Unit, onStudent: (String) -&gt; Unit, onEnroll: () -&gt; Unit, onPayments: (() -&gt; Unit)?)</ID>
-    <ID>LongMethod:ExploreScreens.kt:@Composable fun BlogPostScreen(id: String, onBack: () -&gt; Unit, onSignIn: () -&gt; Unit)</ID>
     <ID>LongMethod:Fatwa.kt:@Composable fun FatwaAnswerScreen(audience: FatwaAudience, id: String, onBack: () -&gt; Unit)</ID>
     <ID>LongMethod:FinanceScreens.kt:@Composable fun BookstoreFinanceScreen(onBack: () -&gt; Unit, onCourses: () -&gt; Unit)</ID>
     <ID>LongMethod:FinanceScreens.kt:@Composable fun FinanceScreen(onBack: () -&gt; Unit, onBookstore: () -&gt; Unit, onRecord: (expense: Boolean) -&gt; Unit)</ID>
@@ -172,7 +169,6 @@
     <ID>MagicNumber:WebsiteHtml.kt:18f</ID>
     <ID>MagicNumber:WebsiteHtml.kt:600</ID>
     <ID>MatchingDeclarationName:ApiCall.kt:ApiResult&lt;out T&gt;</ID>
-    <ID>MatchingDeclarationName:Blogs.kt:BlogEditorMode</ID>
     <ID>MatchingDeclarationName:ContentKit.kt:RowAction</ID>
     <ID>MatchingDeclarationName:Fatwa.kt:FatwaAudience</ID>
     <ID>MatchingDeclarationName:GraphScope.kt:GraphViewModels : ViewModel</ID>
@@ -188,10 +184,8 @@
     <ID>MaxLineLength:AcademyApi.kt:AcademyApi$@HTTP(method = "DELETE", path = "auth/me", hasBody = true) suspend fun deleteAccount(@Body body: DeleteAccountRequest): OkResponse</ID>
     <ID>MaxLineLength:AcademyApi.kt:AcademyApi$@Multipart @POST("bookstore/orders") suspend fun placeOrder(@PartMap fields: Map&lt;String, @JvmSuppressWildcards RequestBody&gt;, @Part screenshot: MultipartBody.Part?): OkResponse</ID>
     <ID>MaxLineLength:AcademyApi.kt:AcademyApi$@Multipart @POST("payments/submit") suspend fun submitPayment(@PartMap fields: Map&lt;String, @JvmSuppressWildcards RequestBody&gt;, @Part screenshot: MultipartBody.Part?): OkResponse</ID>
-    <ID>MaxLineLength:AcademyApi.kt:AcademyApi$@POST("blog/{id}/comments") suspend fun addComment(@Path("id") id: String, @Body body: ContentRequest): CommentResponse</ID>
     <ID>MaxLineLength:AcademyRepository.kt:AcademyRepository$MultipartBody.Part.createFormData(name, "$name.${if (mime.endsWith("png")) "png" else "jpg"}", bytes.toRequestBody(mime.toMediaType()))</ID>
     <ID>MaxLineLength:AcademyRepository.kt:AcademyRepository$suspend</ID>
-    <ID>MaxLineLength:AcademyRepository.kt:AcademyRepository$suspend fun addComment(id: String, content: String)</ID>
     <ID>MaxLineLength:AcademyRepository.kt:AcademyRepository$suspend fun announcements(page: Int, search: String?)</ID>
     <ID>MaxLineLength:AcademyRepository.kt:AcademyRepository$suspend fun fatwas(page: Int, search: String?, category: String?)</ID>
     <ID>MaxLineLength:AcademyRepository.kt:AcademyRepository$suspend fun setCartLine(bookId: String, quantity: Int)</ID>
@@ -334,7 +328,6 @@
     <ID>MaxLineLength:AppRoot.kt:composable&lt;AnnouncementRoute&gt; { AnnouncementScreen(it.toRoute&lt;AnnouncementRoute&gt;().id, nav::popBackStack) }</ID>
     <ID>MaxLineLength:AppRoot.kt:composable&lt;AnnouncementsRoute&gt; { AnnouncementsScreen(nav::popBackStack) { nav.navigate(AnnouncementRoute(it)) } }</ID>
     <ID>MaxLineLength:AppRoot.kt:composable&lt;AskFatwaRoute&gt; { AskFatwaScreen(nav::popBackStack, session?.user?.name, session?.user?.email, config?.lookups?.fatwaCategories.orEmpty()) }</ID>
-    <ID>MaxLineLength:AppRoot.kt:composable&lt;BlogPostRoute&gt; { BlogPostScreen(it.toRoute&lt;BlogPostRoute&gt;().id, nav::popBackStack) { nav.navigate(SignInRoute) } }</ID>
     <ID>MaxLineLength:AppRoot.kt:composable&lt;BookRoute&gt; { BookScreen(it.toRoute&lt;BookRoute&gt;().id, nav::popBackStack, { signedIn { nav.navigate(CartRoute) } }, { nav.navigate(SignInRoute) }) }</ID>
     <ID>MaxLineLength:AppRoot.kt:composable&lt;BookstoreRoute&gt; { BookstoreScreen(nav::popBackStack, { nav.navigate(BookRoute(it)) }, { signedIn { nav.navigate(CartRoute) } }) }</ID>
     <ID>MaxLineLength:AppRoot.kt:composable&lt;CartRoute&gt; { CartScreen(nav::popBackStack, { nav.navigate(CheckoutRoute) }, { nav.popBackStack() }) }</ID>
@@ -393,37 +386,6 @@
     <ID>MaxLineLength:AuthScreens.kt:withLink(LinkAnnotation.Clickable("privacy", linkStyle) { openWeb(context, privacyUrl) }) { append("Privacy Policy") }</ID>
     <ID>MaxLineLength:AuthScreens.kt:withLink(LinkAnnotation.Clickable("terms", linkStyle) { openWeb(context, termsUrl) }) { append("Terms") }</ID>
     <ID>MaxLineLength:AuthViewModelTest.kt:AuthViewModelTest$private fun AuthViewModel.settled()</ID>
-    <ID>MaxLineLength:BlogPostViewModelTest.kt:BlogPostViewModelTest.&lt;no name provided&gt;$"/api/v1/blog/p1" -&gt; MockResponse(body = """{"post":{"id":"p1","title":"Patience","likedByMe":$signedIn}}""")</ID>
-    <ID>MaxLineLength:BlogPostViewModelTest.kt:BlogPostViewModelTest.&lt;no name provided&gt;$"/api/v1/blog/p1/like" -&gt; MockResponse.Builder().body("""{"liked":true,"likeCount":1}""").headersDelay(300, TimeUnit.MILLISECONDS).build()</ID>
-    <ID>MaxLineLength:Blogs.kt:"Review blog posts submitted by teachers before they appear on the public blog. Admin posts are published directly from Blogs."</ID>
-    <ID>MaxLineLength:Blogs.kt:"Submitted by " + (post.authorName ?: post.authorEmail ?: "Teacher") + if (post.authorName != null &amp;&amp; post.authorEmail != null) " · ${post.authorEmail}" else ""</ID>
-    <ID>MaxLineLength:Blogs.kt:"This post was submitted by a teacher for approval. Title, summary, content and images cannot be changed here. You can update publishing and homepage settings below, or use Approve / Reject on Blog approvals."</ID>
-    <ID>MaxLineLength:Blogs.kt:Banner("Your post will be sent to the admin for review. Once approved, it will appear on the public blog page.", Tone.Warning)</ID>
-    <ID>MaxLineLength:Blogs.kt:Button(onClick = { deciding = true }, enabled = !runner.busy) { Icon(Icons.Rounded.Check, null); Text(" Approve") }</ID>
-    <ID>MaxLineLength:Blogs.kt:ConfirmDialog("Delete this blog post?", "\"$title\", its images, likes and comments are removed for good.", "Delete", onConfirm, onDismiss, destructive = true)</ID>
-    <ID>MaxLineLength:Blogs.kt:DeleteBlogDialog(post.title, { deleting = null }) { runner.run({ service&lt;ContentApi&gt;().deleteTeacherBlog(post.id) }, success = "Blog post deleted.") { vm.refresh() } }</ID>
-    <ID>MaxLineLength:Blogs.kt:FeaturedSwitch(featured, { featured = it }, post?.featuredOnHomepage == true, data.featuredCount, data.featuredMax, "Featured Blogs", "Blog page", "posts")</ID>
-    <ID>MaxLineLength:Blogs.kt:FormTextField("Short summary (optional)", excerpt, { excerpt = it }, singleLine = false, minLines = 2, maxLength = 400, enabled = !readOnly &amp;&amp; !locked, supporting = "A brief line shown on the blog listing page.")</ID>
-    <ID>MaxLineLength:Blogs.kt:FormTextField("Title", title, { title = it }, maxLength = 200, enabled = !readOnly &amp;&amp; !locked, supporting = "At least 3 characters, e.g. Tips for memorizing Quran with tajweed")</ID>
-    <ID>MaxLineLength:Blogs.kt:Icon(Icons.Rounded.Close, null, tint = MaterialTheme.colorScheme.error); Text(" Reject", color = MaterialTheme.colorScheme.error)</ID>
-    <ID>MaxLineLength:Blogs.kt:RemoteImage(img.imagePath, img.caption, Modifier.fillMaxWidth().height(200.dp).clip(RoundedCornerShape(12.dp)))</ID>
-    <ID>MaxLineLength:Blogs.kt:Text("At least 20 characters. You can add screenshots below.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
-    <ID>MaxLineLength:Blogs.kt:TextButton(onClick = { confirmDelete = true }) { Text("Delete this post", color = MaterialTheme.colorScheme.error) }</ID>
-    <ID>MaxLineLength:Blogs.kt:deleting?.let { post -&gt; DeleteBlogDialog(post.title, { deleting = null }) { runner.run({ service&lt;ContentApi&gt;().deleteBlog(post.id) }, success = "Blog post deleted.") { vm.refresh() } } }</ID>
-    <ID>MaxLineLength:Blogs.kt:else</ID>
-    <ID>MaxLineLength:Blogs.kt:if</ID>
-    <ID>MaxLineLength:Blogs.kt:if (!readOnly &amp;&amp; isBlankHtml(bodyHtml)) { runner.message("Write the blog content first."); return@FormScreen }</ID>
-    <ID>MaxLineLength:Blogs.kt:if (approve) "Approve this blog post and publish it on the public blog?" else "Reject this blog post and mark it as declined? The teacher can edit and resubmit it."</ID>
-    <ID>MaxLineLength:Blogs.kt:if (locked) { runner.message("This post can no longer be edited because it has been approved."); return@FormScreen }</ID>
-    <ID>MaxLineLength:Blogs.kt:meta = "Submitted " + formatDate(post.createdAt) + " · " + if (post.imageCount == 1) "1 image" else "${post.imageCount} images"</ID>
-    <ID>MaxLineLength:Blogs.kt:meta = "Updated " + formatDate(post.updatedAt) + if (!post.canEdit) " · Approved posts can no longer be edited" else ""</ID>
-    <ID>MaxLineLength:Blogs.kt:post.authorName?.let { Text("by $it", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }</ID>
-    <ID>MaxLineLength:Blogs.kt:private</ID>
-    <ID>MaxLineLength:Blogs.kt:runner.run({ if (admin) service&lt;ContentApi&gt;().deleteBlog(id) else service&lt;ContentApi&gt;().deleteTeacherBlog(id) }, success = "Blog post deleted.") { onBack() }</ID>
-    <ID>MaxLineLength:Blogs.kt:success = if (approve) "Blog post approved and published." else "Blog post rejected. The teacher can edit and resubmit."</ID>
-    <ID>MaxLineLength:Blogs.kt:val</ID>
-    <ID>MaxLineLength:Blogs.kt:val vm = rememberPaged("admin-blog-approvals") { page, q, _ -&gt; service&lt;ContentApi&gt;().blogApprovals(page, q.ifBlank { null }) }</ID>
-    <ID>MaxLineLength:Blogs.kt:{ if (approve) service&lt;ContentApi&gt;().approveBlog(post.id) else service&lt;ContentApi&gt;().rejectBlog(post.id) }</ID>
     <ID>MaxLineLength:BookOrdersAdmin.kt:"DECLINED", "REFUNDED" -&gt; OutlinedButton(onClick = { voiding = true }, enabled = !runner.busy) { Text("Void", color = MaterialTheme.colorScheme.error) }</ID>
     <ID>MaxLineLength:BookOrdersAdmin.kt:"No admin actions recorded for this order yet. Status changes made before the audit log was introduced are not listed."</ID>
     <ID>MaxLineLength:BookOrdersAdmin.kt:"SHIPPED" -&gt; OutlinedButton(onClick = { confirm = "refund" }, enabled = !runner.busy) { Text("Refund", color = MaterialTheme.colorScheme.error) }</ID>
@@ -558,34 +520,24 @@
     <ID>MaxLineLength:Components.kt:style = MaterialTheme.typography.bodySmall.copy(textDecoration = androidx.compose.ui.text.style.TextDecoration.LineThrough)</ID>
     <ID>MaxLineLength:Components.kt:title = { Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleLarge) }</ID>
     <ID>MaxLineLength:Components.kt:val initials = (name ?: "?").trim().split(" ").filter { it.isNotBlank() }.take(2).joinToString("") { it.take(1).uppercase() }</ID>
-    <ID>MaxLineLength:ContentApi.kt:BlogResponse$data</ID>
     <ID>MaxLineLength:ContentApi.kt:ContentApi$@GET("admin/announcements") suspend</ID>
-    <ID>MaxLineLength:ContentApi.kt:ContentApi$@GET("admin/blog-approvals") suspend</ID>
     <ID>MaxLineLength:ContentApi.kt:ContentApi$@GET("admin/daily-inspiration") suspend</ID>
     <ID>MaxLineLength:ContentApi.kt:ContentApi$@GET("admin/fatwa") suspend</ID>
-    <ID>MaxLineLength:ContentApi.kt:ContentApi$@GET("teacher/fatwa") suspend fun teacherFatwas(@Query("page") page: Int, @Query("q") q: String?, @Query("filter") filter: String?): Paged&lt;FatwaRow&gt;</ID>
     <ID>MaxLineLength:ContentApi.kt:ContentApi$@Multipart @PATCH("admin/announcements/{id}") suspend fun updateAnnouncement(@Path("id") id: String, @Part parts: List&lt;MultipartBody.Part&gt;): ActionResponse</ID>
-    <ID>MaxLineLength:ContentApi.kt:ContentApi$@Multipart @PATCH("admin/blogs/{id}") suspend fun updateBlog(@Path("id") id: String, @Part parts: List&lt;MultipartBody.Part&gt;): ActionResponse</ID>
     <ID>MaxLineLength:ContentApi.kt:ContentApi$@Multipart @PATCH("admin/daily-inspiration/{id}") suspend fun updateInspiration(@Path("id") id: String, @Part parts: List&lt;MultipartBody.Part&gt;): ActionResponse</ID>
     <ID>MaxLineLength:ContentApi.kt:ContentApi$@Multipart @PATCH("admin/library/{id}") suspend fun updateLibraryItem(@Path("id") id: String, @Part parts: List&lt;MultipartBody.Part&gt;): ActionResponse</ID>
-    <ID>MaxLineLength:ContentApi.kt:ContentApi$@Multipart @PATCH("teacher/blogs/{id}") suspend fun updateTeacherBlog(@Path("id") id: String, @Part parts: List&lt;MultipartBody.Part&gt;): ActionResponse</ID>
     <ID>MaxLineLength:ContentApi.kt:ContentApi$@Multipart @POST("admin/announcements") suspend fun createAnnouncement(@Part parts: List&lt;MultipartBody.Part&gt;): ActionResponse</ID>
     <ID>MaxLineLength:ContentApi.kt:ContentApi$@Multipart @POST("admin/daily-inspiration") suspend fun createInspiration(@Part parts: List&lt;MultipartBody.Part&gt;): ActionResponse</ID>
     <ID>MaxLineLength:ContentApi.kt:ContentApi$@Multipart @POST("admin/fatwa/{id}/answer") suspend fun answerFatwa(@Path("id") id: String, @Part parts: List&lt;MultipartBody.Part&gt;): ActionResponse</ID>
     <ID>MaxLineLength:ContentApi.kt:ContentApi$@Multipart @POST("admin/fatwa/{id}/reject") suspend fun rejectFatwa(@Path("id") id: String, @Part parts: List&lt;MultipartBody.Part&gt;): ActionResponse</ID>
     <ID>MaxLineLength:ContentApi.kt:ContentApi$@Multipart @POST("admin/library") suspend fun createLibraryItem(@Part parts: List&lt;MultipartBody.Part&gt;): ActionResponse</ID>
-    <ID>MaxLineLength:ContentApi.kt:ContentApi$@Multipart @POST("teacher/blogs") suspend fun createTeacherBlog(@Part parts: List&lt;MultipartBody.Part&gt;): ActionResponse</ID>
     <ID>MaxLineLength:ContentApi.kt:ContentApi$@Multipart @POST("teacher/fatwa/{id}/answer") suspend fun answerTeacherFatwa(@Path("id") id: String, @Part parts: List&lt;MultipartBody.Part&gt;): ActionResponse</ID>
     <ID>MaxLineLength:ContentApi.kt:ContentApi$@POST("admin/announcements/{id}/homepage") suspend fun toggleAnnouncementHomepage(@Path("id") id: String): ActionResponse</ID>
     <ID>MaxLineLength:ContentApi.kt:SiteAnnouncementAdminResponse$data</ID>
     <ID>MaxLineLength:ContentGraph.kt:AnnouncementsListScreen(back, onOpen = { nav.navigate(SiteAnnouncementFormRoute(it)) }, onNew = { nav.navigate(SiteAnnouncementFormRoute()) })</ID>
-    <ID>MaxLineLength:ContentGraph.kt:BlogApprovalsListScreen(back, onOpen = { nav.navigate(BlogApprovalRoute(it)) }, onEdit = { nav.navigate(BlogFormRoute(it)) })</ID>
-    <ID>MaxLineLength:ContentGraph.kt:TeacherBlogsListScreen(back, onEdit = { nav.navigate(TeacherBlogFormRoute(it)) }, onNew = { nav.navigate(TeacherBlogFormRoute()) })</ID>
-    <ID>MaxLineLength:ContentGraph.kt:composable&lt;BlogsAdminRoute&gt; { BlogsListScreen(back, onOpen = { nav.navigate(BlogFormRoute(it)) }, onNew = { nav.navigate(BlogFormRoute()) }) }</ID>
     <ID>MaxLineLength:ContentGraph.kt:composable&lt;FatwaAdminDetailRoute&gt; { FatwaAnswerScreen(FatwaAudience.Admin, it.toRoute&lt;FatwaAdminDetailRoute&gt;().id, back) }</ID>
     <ID>MaxLineLength:ContentGraph.kt:composable&lt;FatwaAdminRoute&gt; { FatwaListScreen(FatwaAudience.Admin, back) { nav.navigate(FatwaAdminDetailRoute(it)) } }</ID>
     <ID>MaxLineLength:ContentGraph.kt:composable&lt;SiteAnnouncementFormRoute&gt; { SiteAnnouncementFormScreen(it.toRoute&lt;SiteAnnouncementFormRoute&gt;().id, back) }</ID>
-    <ID>MaxLineLength:ContentGraph.kt:composable&lt;TeacherBlogFormRoute&gt; { BlogEditorScreen(BlogEditorMode.Teacher, it.toRoute&lt;TeacherBlogFormRoute&gt;().id, back) }</ID>
     <ID>MaxLineLength:ContentGraph.kt:composable&lt;TeacherFatwaDetailRoute&gt; { FatwaAnswerScreen(FatwaAudience.Teacher, it.toRoute&lt;TeacherFatwaDetailRoute&gt;().id, back) }</ID>
     <ID>MaxLineLength:ContentGraph.kt:composable&lt;TeacherFatwaRoute&gt; { FatwaListScreen(FatwaAudience.Teacher, back) { nav.navigate(TeacherFatwaDetailRoute(it)) } }</ID>
     <ID>MaxLineLength:ContentKit.kt:Icon(if (gone) Icons.AutoMirrored.Rounded.Undo else Icons.Rounded.Close, null, tint = MaterialTheme.colorScheme.error)</ID>
@@ -847,11 +799,6 @@
     <ID>MaxLineLength:EnvironmentSwitchTest.kt:EnvironmentSwitchTest$listOf(null, "USER", "TEACHER", "ADMIN").forEach { assertFalse(canSwitchEnvironment(debugBuild = false, role = it)) }</ID>
     <ID>MaxLineLength:EnvironmentSwitchTest.kt:EnvironmentSwitchTest$listOf(null, "USER", "TEACHER", "ADMIN", "DEVELOPER").forEach { assertTrue(canSwitchEnvironment(debugBuild = true, role = it)) }</ID>
     <ID>MaxLineLength:ExploreScreens.kt:AppCard</ID>
-    <ID>MaxLineLength:ExploreScreens.kt:BlogPostViewModel$class</ID>
-    <ID>MaxLineLength:ExploreScreens.kt:BlogPostViewModel$if (more is ApiResult.Ok) _state.update { it.copy(comments = it.comments + more.value.filterNot { m -&gt; it.comments.any { c -&gt; c.id == m.id } }) }</ID>
-    <ID>MaxLineLength:ExploreScreens.kt:BlogPostViewModel$if (repo.deleteComment(commentId) is ApiResult.Ok) _state.update { it.copy(comments = it.comments.filterNot { c -&gt; c.id == commentId }) }</ID>
-    <ID>MaxLineLength:ExploreScreens.kt:BlogPostViewModel$is ApiResult.Ok -&gt; _state.update { it.copy(post = Load.Ready(post.copy(likedByMe = r.value.liked, likeCount = r.value.likeCount))) }</ID>
-    <ID>MaxLineLength:ExploreScreens.kt:BlogPostViewModel$is ApiResult.Ok -&gt; { _state.update { it.copy(busy = false, comments = listOf(r.value) + it.comments) }; onDone() }</ID>
     <ID>MaxLineLength:ExploreScreens.kt:Box</ID>
     <ID>MaxLineLength:ExploreScreens.kt:Box(Modifier.padding(padding)) { MessageState(Icons.Rounded.QuestionAnswer, "Question sent", "A scholar will answer it. You'll get an e-mail when the answer is published.", "Done", onBack) }</ID>
     <ID>MaxLineLength:ExploreScreens.kt:Column</ID>
@@ -863,7 +810,6 @@
     <ID>MaxLineLength:ExploreScreens.kt:OutlinedTextField(title, { title = it.take(200) }, Modifier.fillMaxWidth(), label = { Text("Short title") }, singleLine = true)</ID>
     <ID>MaxLineLength:ExploreScreens.kt:PagedListBody</ID>
     <ID>MaxLineLength:ExploreScreens.kt:PagedListBody(vm, "Search articles", "No articles yet", { it.id }, Modifier.padding(padding)) { BlogRow(it) { onOpen(it.id) } }</ID>
-    <ID>MaxLineLength:ExploreScreens.kt:PostState</ID>
     <ID>MaxLineLength:ExploreScreens.kt:PrimaryButton</ID>
     <ID>MaxLineLength:ExploreScreens.kt:RemoteImage(img.imagePath, img.caption, Modifier.fillMaxWidth().aspectRatio(1.5f).clip(MaterialTheme.shapes.large))</ID>
     <ID>MaxLineLength:ExploreScreens.kt:RemoteImage(item.imagePath, item.title, Modifier.size(width = 64.dp, height = 88.dp).clip(MaterialTheme.shapes.small))</ID>
@@ -898,7 +844,6 @@
     <ID>MaxLineLength:ExploreScreens.kt:item { Spacer(Modifier.height(8.dp)); Text("Courses", style = MaterialTheme.typography.titleLarge) }</ID>
     <ID>MaxLineLength:ExploreScreens.kt:itemsIndexed</ID>
     <ID>MaxLineLength:ExploreScreens.kt:trailingIcon = { IconButton({ vm.comment(draft.trim()) { draft = "" } }, enabled = draft.isNotBlank() &amp;&amp; !state.busy) { Icon(Icons.AutoMirrored.Rounded.Send, "Post") } }</ID>
-    <ID>MaxLineLength:ExploreScreens.kt:val vm: BlogPostViewModel = viewModel(key = "post-$id", factory = vmFactory { BlogPostViewModel(it.repo, it.auth, id) })</ID>
     <ID>MaxLineLength:ExploreScreens.kt:val vm: LoaderViewModel&lt;Fatwa&gt; = viewModel(key = "fatwa-$id", factory = vmFactory { c -&gt; LoaderViewModel { c.repo.fatwa(id) } })</ID>
     <ID>MaxLineLength:ExploreScreens.kt:val vm: LoaderViewModel&lt;LibraryItem&gt; = viewModel(key = "lib-$id", factory = vmFactory { c -&gt; LoaderViewModel { c.repo.libraryItem(id) } })</ID>
     <ID>MaxLineLength:ExploreScreens.kt:val vm: LoaderViewModel&lt;SiteAnnouncement&gt; = viewModel(key = "ann-$id", factory = vmFactory { c -&gt; LoaderViewModel { c.repo.announcement(id) } })</ID>
@@ -1419,7 +1364,6 @@
     <ID>MaxLineLength:TeachHome.kt:OutlinedButton(onClick = onAttendance) { Icon(Icons.Rounded.EventAvailable, null); Spacer(Modifier.width(6.dp)); Text("Attendance") }</ID>
     <ID>MaxLineLength:TeachHome.kt:OutlinedButton(onClick = onGrades) { Icon(Icons.AutoMirrored.Rounded.Grading, null); Spacer(Modifier.width(6.dp)); Text("Grades") }</ID>
     <ID>MaxLineLength:TeachHome.kt:OutlinedButton(onClick = { onMessages(s.name) }) { Icon(Icons.Rounded.Mail, null); Spacer(Modifier.width(6.dp)); Text("Message") }</ID>
-    <ID>MaxLineLength:TeachHome.kt:ShortcutTile("Blog posts", Icons.Rounded.Edit, Modifier.weight(1f)) { nav.navigate(TeacherBlogsRoute) }</ID>
     <ID>MaxLineLength:TeachHome.kt:ShortcutTile("Fatwa questions", Icons.Rounded.QuestionAnswer, Modifier.weight(1f)) { nav.navigate(TeacherFatwaRoute) }</ID>
     <ID>MaxLineLength:TeachHome.kt:Text("${c.category} · Starts ${c.startDate ?: "—"}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)</ID>
     <ID>MaxLineLength:TeachHome.kt:Text("${c.studentCount} student${if (c.studentCount == 1) "" else "s"} enrolled", style = MaterialTheme.typography.labelLarge)</ID>

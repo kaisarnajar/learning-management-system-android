@@ -5,7 +5,6 @@ import androidx.navigation.NavHostController
 import com.darsequran.academy.data.staff.courses.Portal
 import com.darsequran.academy.ui.manage.bookstore.BookAdminRoute
 import com.darsequran.academy.ui.manage.bookstore.BookOrderAdminRoute
-import com.darsequran.academy.ui.manage.content.BlogApprovalRoute
 import com.darsequran.academy.ui.manage.content.FatwaAdminDetailRoute
 import com.darsequran.academy.ui.manage.content.InspirationDetailRoute
 import com.darsequran.academy.ui.manage.content.LibraryAdminDetailRoute
@@ -34,8 +33,6 @@ import com.darsequran.academy.ui.manage.courses.CoursesAdminRoute
 import com.darsequran.academy.ui.manage.courses.coursesGraph
 import com.darsequran.academy.ui.manage.content.contentGraph
 import com.darsequran.academy.ui.manage.content.AnnouncementsAdminRoute
-import com.darsequran.academy.ui.manage.content.BlogApprovalsRoute
-import com.darsequran.academy.ui.manage.content.BlogsAdminRoute
 import com.darsequran.academy.ui.manage.content.FatwaAdminRoute
 import com.darsequran.academy.ui.manage.content.InspirationAdminRoute
 import com.darsequran.academy.ui.manage.content.LibraryAdminRoute
@@ -88,8 +85,6 @@ val adminHrefRoutes: Map<String, Any> = mapOf(
     "/admin/audit-log" to AuditLogRoute,
     "/admin/courses" to CoursesAdminRoute,
     "/admin/announcements" to AnnouncementsAdminRoute,
-    "/admin/blogs" to BlogsAdminRoute,
-    "/admin/blog-approvals" to BlogApprovalsRoute,
     "/admin/fatwa" to FatwaAdminRoute,
     "/admin/library" to LibraryAdminRoute,
     "/admin/daily-inspiration" to InspirationAdminRoute,
@@ -119,7 +114,6 @@ private val adminRecordPages: Map<String, (String) -> Any> = mapOf(
     "certificates" to ::CertificateAdminRoute,
     "contact-inquiries" to ::InquiryAdminRoute,
     "review-approvals" to ::ReviewAdminRoute,
-    "blog-approvals" to ::BlogApprovalRoute,
     "fatwa" to ::FatwaAdminDetailRoute,
     "library" to ::LibraryAdminDetailRoute,
     "daily-inspiration" to ::InspirationDetailRoute,

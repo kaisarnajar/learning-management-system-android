@@ -103,5 +103,5 @@ fun announcementCategory(value: String): String = when (value) {
     else -> titleCase(value)
 }
 
-/** "1 comment", "3 comments". */
+/** "1 day", "3 days". */
 fun countOf(n: Int, singular: String, plural: String = singular + "s"): String = "$n ${if (n == 1) singular else plural}"

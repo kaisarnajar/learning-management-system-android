@@ -30,10 +30,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material.icons.rounded.Campaign
-import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Edit
-import androidx.compose.material.icons.rounded.Favorite
-import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.Groups
 import androidx.compose.material.icons.rounded.LibraryBooks
 import androidx.compose.material.icons.rounded.LocalLibrary
@@ -46,17 +43,13 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -71,24 +64,19 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.darsequran.academy.data.ApiResult
-import com.darsequran.academy.data.Session
 import com.darsequran.academy.data.remote.BlogPost
-import com.darsequran.academy.data.remote.Comment
 import com.darsequran.academy.data.remote.Fatwa
 import com.darsequran.academy.data.remote.LibraryItem
 import com.darsequran.academy.data.remote.SiteAnnouncement
 import com.darsequran.academy.data.remote.Teacher
 import com.darsequran.academy.data.remote.TeacherDetailResponse
 import com.darsequran.academy.data.repo.AcademyRepository
-import com.darsequran.academy.data.repo.AuthRepository
-import com.darsequran.academy.ui.common.countOf
 import com.darsequran.academy.ui.common.AppCard
 import com.darsequran.academy.ui.common.Avatar
 import com.darsequran.academy.ui.common.BackTopBar
 import com.darsequran.academy.ui.common.Banner
 import com.darsequran.academy.ui.common.GoldRule
 import com.darsequran.academy.ui.common.HtmlText
-import com.darsequran.academy.ui.common.Load
 import com.darsequran.academy.ui.common.LoadContent
 import com.darsequran.academy.ui.common.MessageState
 import com.darsequran.academy.ui.common.Overline
@@ -96,14 +84,11 @@ import com.darsequran.academy.ui.common.PagedListBody
 import com.darsequran.academy.ui.common.PagedViewModel
 import com.darsequran.academy.ui.common.PrimaryButton
 import com.darsequran.academy.ui.common.RemoteImage
-import com.darsequran.academy.ui.common.SecondaryButton
 import com.darsequran.academy.ui.common.TabTopBar
 import com.darsequran.academy.ui.common.Tone
 import com.darsequran.academy.ui.common.formatDate
 import com.darsequran.academy.ui.common.openWeb
 import com.darsequran.academy.ui.common.rememberPlainText
-import com.darsequran.academy.ui.common.relativeTime
-import com.darsequran.academy.ui.common.toLoad
 import com.darsequran.academy.ui.common.vmFactory
 import com.darsequran.academy.ui.home.BlogRow
 import com.darsequran.academy.ui.home.FatwaRow
@@ -112,11 +97,6 @@ import com.darsequran.academy.ui.theme.Brand
 import com.darsequran.academy.ui.common.Dropdown
 import com.darsequran.academy.ui.common.LoaderViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.drop
-import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -177,76 +157,16 @@ fun BlogListScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
     }
 }
 
-data class PostState(val post: Load<BlogPost> = Load.Loading, val comments: List<Comment> = emptyList(), val busy: Boolean = false, val error: String? = null)
-
-class BlogPostViewModel(private val repo: AcademyRepository, private val auth: AuthRepository, private val id: String) : ViewModel() {
-    private val _state = MutableStateFlow(PostState())
-    val state: StateFlow<PostState> = _state.asStateFlow()
-    val session: StateFlow<Session?> get() = auth.session
-
-    private var liking = false
-
-    init {
-        load()
-        // "Liked by me" and comment rights depend on who is signed in: reload when that changes.
-        viewModelScope.launch { auth.session.map { it?.user?.id }.distinctUntilChanged().drop(1).collect { load() } }
-    }
-
-    fun load() = viewModelScope.launch {
-        val r = repo.blogPost(id)
-        _state.update { it.copy(post = r.toLoad(), comments = (r as? ApiResult.Ok)?.value?.comments ?: it.comments) }
-    }
-
-    /** A toggle: a second tap while the first is on its way would undo it, so it is ignored. */
-    fun like() {
-        if (liking) return
-        val post = (_state.value.post as? Load.Ready)?.value ?: return
-        liking = true
-        viewModelScope.launch {
-            try {
-                when (val r = repo.toggleLike(id)) {
-                    is ApiResult.Ok -> _state.update { it.copy(post = Load.Ready(post.copy(likedByMe = r.value.liked, likeCount = r.value.likeCount))) }
-                    is ApiResult.Err -> _state.update { it.copy(error = r.message) }
-                }
-            } finally {
-                liking = false
-            }
-        }
-    }
-
-    /** A second tap before the first comment is posted (even in the same frame) is ignored: it would post it twice. */
-    fun comment(text: String, onDone: () -> Unit) {
-        if (_state.value.busy) return
-        _state.update { it.copy(busy = true, error = null) }
-        viewModelScope.launch {
-            when (val r = repo.addComment(id, text)) {
-                is ApiResult.Ok -> { _state.update { it.copy(busy = false, comments = listOf(r.value) + it.comments) }; onDone() }
-                is ApiResult.Err -> _state.update { it.copy(busy = false, error = r.message) }
-            }
-        }
-    }
-
-    fun delete(commentId: String) = viewModelScope.launch {
-        if (repo.deleteComment(commentId) is ApiResult.Ok) _state.update { it.copy(comments = it.comments.filterNot { c -> c.id == commentId }) }
-    }
-
-    fun loadMore() = viewModelScope.launch {
-        val more = repo.blogComments(id, _state.value.comments.size)
-        if (more is ApiResult.Ok) _state.update { it.copy(comments = it.comments + more.value.filterNot { m -> it.comments.any { c -> c.id == m.id } }) }
-    }
-}
-
 @Composable
-fun BlogPostScreen(id: String, onBack: () -> Unit, onSignIn: () -> Unit) {
-    val vm: BlogPostViewModel = viewModel(key = "post-$id", factory = vmFactory { BlogPostViewModel(it.repo, it.auth, id) })
+fun BlogPostScreen(id: String, onBack: () -> Unit) {
+    val vm: LoaderViewModel<BlogPost> =
+        viewModel(key = "post-$id", factory = vmFactory { c -> LoaderViewModel { c.repo.blogPost(id) } })
     val state by vm.state.collectAsStateWithLifecycle()
-    val session by vm.session.collectAsStateWithLifecycle()
-    var draft by rememberSaveable { mutableStateOf("") }
 
     Scaffold(topBar = { BackTopBar("", onBack) }) { padding ->
         Box(Modifier.padding(padding).fillMaxSize()) {
-            LoadContent(state.post, vm::load) { post ->
-                LazyColumn(Modifier.fillMaxSize().imePadding(), contentPadding = PaddingValues(bottom = 32.dp)) {
+            LoadContent(state, vm::load) { post ->
+                LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 32.dp)) {
                     item {
                         Column(Modifier.padding(horizontal = 20.dp)) {
                             Text(post.title, style = MaterialTheme.typography.headlineMedium)
@@ -269,52 +189,8 @@ fun BlogPostScreen(id: String, onBack: () -> Unit, onSignIn: () -> Unit) {
                                 Spacer(Modifier.height(12.dp))
                             }
                             HtmlText(post.body, serif = true)
-                            Spacer(Modifier.height(16.dp))
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                IconButton({ if (session == null) onSignIn() else vm.like() }) {
-                                    Icon(if (post.likedByMe) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder, "Like", tint = if (post.likedByMe) Brand.danger else MaterialTheme.colorScheme.onSurfaceVariant)
-                                }
-                                Text("${post.likeCount}", style = MaterialTheme.typography.labelLarge)
-                                Spacer(Modifier.width(16.dp))
-                                Text(countOf(maxOf(post.commentCount, state.comments.size), "comment"), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                            }
                         }
                     }
-                    item {
-                        Column(Modifier.padding(horizontal = 20.dp)) {
-                            Text("Comments", style = MaterialTheme.typography.titleLarge)
-                            Spacer(Modifier.height(10.dp))
-                            state.error?.let { Banner(it, Tone.Danger); Spacer(Modifier.height(8.dp)) }
-                            if (session == null) {
-                                SecondaryButton("Sign in to comment", onSignIn)
-                            } else {
-                                OutlinedTextField(
-                                    draft, { draft = it.take(2000) }, Modifier.fillMaxWidth(),
-                                    placeholder = { Text("Write a comment") },
-                                    trailingIcon = { IconButton({ vm.comment(draft.trim()) { draft = "" } }, enabled = draft.isNotBlank() && !state.busy) { Icon(Icons.AutoMirrored.Rounded.Send, "Post") } },
-                                )
-                            }
-                            Spacer(Modifier.height(8.dp))
-                        }
-                    }
-                    items(state.comments, key = { it.id }) { c ->
-                        Row(Modifier.padding(horizontal = 20.dp, vertical = 8.dp)) {
-                            Avatar(c.user?.name, c.user?.image, 36.dp)
-                            Spacer(Modifier.width(12.dp))
-                            Column(Modifier.weight(1f)) {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text(c.user?.name ?: "Student", style = MaterialTheme.typography.titleSmall)
-                                    Spacer(Modifier.width(8.dp))
-                                    Text(relativeTime(c.createdAt), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                                }
-                                Text(c.content, style = MaterialTheme.typography.bodyMedium)
-                            }
-                            if (c.user?.id != null && c.user.id == session?.user?.id) {
-                                IconButton({ vm.delete(c.id) }) { Icon(Icons.Rounded.Delete, "Delete comment", tint = MaterialTheme.colorScheme.onSurfaceVariant) }
-                            }
-                        }
-                    }
-                    if (state.comments.size < post.commentCount) item { TextButton(vm::loadMore, Modifier.padding(horizontal = 12.dp)) { Text("Load more comments") } }
                 }
             }
         }

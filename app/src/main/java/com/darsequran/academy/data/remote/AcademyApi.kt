@@ -41,10 +41,6 @@ interface AcademyApi {
     @GET("teachers/{id}") suspend fun teacher(@Path("id") id: String): TeacherDetailResponse
     @GET("blog") suspend fun blog(@Query("page") page: Int, @Query("search") search: String?): Paged<BlogPost>
     @GET("blog/{id}") suspend fun blogPost(@Path("id") id: String): BlogPostResponse
-    @GET("blog/{id}/comments") suspend fun blogComments(@Path("id") id: String, @Query("skip") skip: Int): CommentsPage
-    @POST("blog/{id}/comments") suspend fun addComment(@Path("id") id: String, @Body body: ContentRequest): CommentResponse
-    @POST("blog/{id}/like") suspend fun toggleLike(@Path("id") id: String): LikeResponse
-    @DELETE("blog/comments/{id}") suspend fun deleteComment(@Path("id") id: String): OkResponse
     @GET("fatwa") suspend fun fatwas(@Query("page") page: Int, @Query("search") search: String?, @Query("category") category: String?): Paged<Fatwa>
     @GET("fatwa/{id}") suspend fun fatwa(@Path("id") id: String): FatwaResponse
     @POST("fatwa") suspend fun askFatwa(@Body body: AskFatwaRequest): OkResponse

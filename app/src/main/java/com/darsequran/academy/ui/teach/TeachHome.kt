@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Grading
-import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.EventAvailable
 import androidx.compose.material.icons.rounded.Groups
 import androidx.compose.material.icons.rounded.Mail
@@ -95,7 +94,7 @@ class TeachHeader : ViewModel() {
     var home by mutableStateOf<TeacherHome?>(null)
 }
 
-/** The teacher's tab: welcome and counts, shortcuts to their fatwa questions and blog posts, then their courses. */
+/** The teacher's tab: welcome and counts, a shortcut to their fatwa questions, then their courses. */
 @Composable
 fun TeachHomeScreen(nav: NavHostController) {
     // The first page of courses and the welcome header come in one response: one request, not the same one twice.
@@ -132,7 +131,6 @@ fun TeachHomeScreen(nav: NavHostController) {
             item {
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     ShortcutTile("Fatwa questions", Icons.Rounded.QuestionAnswer, Modifier.weight(1f)) { nav.navigate(TeacherFatwaRoute) }
-                    ShortcutTile("Blog posts", Icons.Rounded.Edit, Modifier.weight(1f)) { nav.navigate(TeacherBlogsRoute) }
                 }
             }
             item {

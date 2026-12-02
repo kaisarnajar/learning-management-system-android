@@ -380,7 +380,7 @@ fun HtmlText(html: String, modifier: Modifier = Modifier, serif: Boolean = false
     val context = LocalContext.current
     val openLink = LocalOpenLink.current ?: { href: String -> openWeb(context, href) }
     val currentOpen by rememberUpdatedState(openLink)
-    // Parsed once per text, not on every recomposition (a like or a new comment redrew the whole article).
+    // Parsed once per text, not on every recomposition (not on every redraw of the screen around it).
     val text = remember(html) { renderHtml(html) { href -> currentOpen(href) } }
     AndroidView(
         modifier = modifier,

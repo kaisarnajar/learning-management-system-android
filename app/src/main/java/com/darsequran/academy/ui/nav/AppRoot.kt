@@ -354,7 +354,7 @@ private fun AppContent(nav: NavHostController, shell: Shell) {
 
                 // ---- explore
                 composable<BlogRoute> { BlogListScreen(nav::popBackStack) { nav.navigate(BlogPostRoute(it)) } }
-                composable<BlogPostRoute> { BlogPostScreen(it.toRoute<BlogPostRoute>().id, nav::popBackStack) { nav.navigate(SignInRoute) } }
+                composable<BlogPostRoute> { BlogPostScreen(it.toRoute<BlogPostRoute>().id, nav::popBackStack) }
                 composable<FatwaRoute> { FatwaListScreen(nav::popBackStack, { nav.navigate(FatwaDetailRoute(it)) }, { nav.navigate(AskFatwaRoute) }, config?.lookups?.fatwaCategories.orEmpty()) }
                 composable<FatwaDetailRoute> { FatwaDetailScreen(it.toRoute<FatwaDetailRoute>().id, nav::popBackStack) }
                 composable<AskFatwaRoute> {
